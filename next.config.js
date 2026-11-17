@@ -7,6 +7,10 @@ const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   trailingSlash: false,
+  // Make sure runtime fs reads (SEO page data + MDX content) ship with the serverless functions.
+  outputFileTracingIncludes: {
+    '/**': ['./data/seo_pages_master.json', './content/**/*'],
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [

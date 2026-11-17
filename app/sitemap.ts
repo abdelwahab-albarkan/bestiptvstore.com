@@ -3,7 +3,10 @@ import { SITE } from '@/lib/data/site';
 import { ROUTES, getBlogRoutes, getSeoRoutes } from '@/lib/seo/routes';
 import { getCanonicalUrl } from '@/lib/seo/metadata';
 
-export const revalidate = 86400; // Cache sitemap for 24 hours (ISR)
+// Generate the sitemap once at build time (where data/ and content/ are on disk).
+// Runtime ISR regeneration on Vercel ran without those files and silently produced
+// a sitemap containing only the 16 core routes.
+export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [dynamicBlogRoutes, seoRoutes] = await Promise.all([

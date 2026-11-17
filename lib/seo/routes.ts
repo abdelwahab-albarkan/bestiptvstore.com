@@ -43,7 +43,7 @@ export async function getBlogRoutes(): Promise<RouteEntry[]> {
     }));
   } catch (err) {
     console.error('[getBlogRoutes Error]', err);
-    return [];
+    throw err;
   }
 }
 
@@ -73,7 +73,8 @@ export async function getSeoRoutes(): Promise<RouteEntry[]> {
       };
     });
   } catch (err) {
+    // Never ship a silently truncated sitemap: fail loudly so the build/revalidation errors out.
     console.error('[getSeoRoutes Error]', err);
-    return [];
+    throw err;
   }
 }
