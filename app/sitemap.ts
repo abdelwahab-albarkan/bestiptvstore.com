@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/data/site';
-import { ROUTES, getBlogRoutes, getSeoRoutes } from '@/lib/seo/routes';
+import { ROUTES, getBlogRoutes, getGuideRoutes, getSeoRoutes } from '@/lib/seo/routes';
 import { getCanonicalUrl } from '@/lib/seo/metadata';
 
 // Generate the sitemap once at build time (where data/ and content/ are on disk).
@@ -9,13 +9,14 @@ import { getCanonicalUrl } from '@/lib/seo/metadata';
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [dynamicBlogRoutes, seoRoutes] = await Promise.all([
+  const [dynamicBlogRoutes, seoRoutes, guideRoutes] = await Promise.all([
     getBlogRoutes(),
     getSeoRoutes(),
+    getGuideRoutes(),
   ]);
 
-  // Aggregate all registered marketing, blog, and programmatic SEO routes
-  const allRoutes = [...ROUTES, ...dynamicBlogRoutes, ...seoRoutes];
+  // Aggregate all registered marketing, blog, programmatic SEO and guide routes
+  const allRoutes = [...ROUTES, ...dynamicBlogRoutes, ...seoRoutes, ...guideRoutes];
   const now = new Date();
 
   const seenUrls = new Set<string>();

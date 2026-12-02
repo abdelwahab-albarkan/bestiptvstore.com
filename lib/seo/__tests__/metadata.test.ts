@@ -3,6 +3,7 @@ import { normalizeCanonicalPath, getCanonicalUrl, buildMetadata } from '@/lib/se
 import sitemap from '@/app/sitemap';
 import robots from '@/app/robots';
 import { SITE } from '@/lib/data/site';
+import { getAllGuideSlugs } from '@/lib/seo/guides';
 
 describe('SEO Metadata & Canonical Utility Tests', () => {
   describe('normalizeCanonicalPath', () => {
@@ -113,15 +114,18 @@ describe('SEO Metadata & Canonical Utility Tests', () => {
   });
 
   describe('sitemap.ts verification', () => {
-    it('returns exactly 1,000 indexable URLs with absolute canonical format', async () => {
+    it('lists the 1,000 core/SEO pages plus every /guide page, with absolute canonical format', async () => {
       const entries = await sitemap();
-      // Enforce the strict website cap of 1,000 public pages
-      expect(entries.length).toBe(1000);
+      const urls = entries.map((e) => e.url);
+      const guideUrls = urls.filter((u) => u.startsWith('https://iptvprostar.com/guide/'));
+
+      // 1,000 core + blog + /<slug> pages, then the guides on top
+      expect(urls.length - guideUrls.length).toBe(1000);
+      expect(guideUrls.length).toBe(getAllGuideSlugs().length);
+      expect(guideUrls.length).toBeGreaterThan(2000);
 
       // Verify no duplicate URLs exist
-      const urls = entries.map((e) => e.url);
-      const uniqueUrls = new Set(urls);
-      expect(uniqueUrls.size).toBe(1000);
+      expect(new Set(urls).size).toBe(urls.length);
 
       // Verify every URL starts with https://iptvprostar.com
       for (const entry of entries) {

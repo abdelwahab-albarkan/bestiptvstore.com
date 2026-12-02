@@ -1,5 +1,6 @@
 import { getAllPosts } from '@/lib/blog';
 import { getAllSeoPages } from '@/lib/seo/pages';
+import { getAllGuides } from '@/lib/seo/guides';
 
 export type RouteEntry = {
   path: string;
@@ -8,6 +9,7 @@ export type RouteEntry = {
   lastModified?: Date;
 };
 
+/** Cap for core + blog + /<slug> SEO pages. /guide pages (getGuideRoutes) come on top. */
 export const MAX_TOTAL_PUBLIC_PAGES = 1000;
 
 export const ROUTES: RouteEntry[] = [
@@ -77,4 +79,17 @@ export async function getSeoRoutes(): Promise<RouteEntry[]> {
     console.error('[getSeoRoutes Error]', err);
     throw err;
   }
+}
+
+/**
+ * Guide routes (/guide/[slug]) from data/pages_4000.json. Keywords that already have a
+ * /<slug> page are left out by the loader, so no keyword gets two URLs.
+ */
+export async function getGuideRoutes(): Promise<RouteEntry[]> {
+  return getAllGuides().map((guide) => ({
+    path: `/guide/${guide.slug}`,
+    priority: 0.5,
+    changeFrequency: 'monthly',
+    lastModified: new Date(guide.lastModified),
+  }));
 }
