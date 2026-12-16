@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import {
@@ -41,13 +41,13 @@ export function MobileNav({ isOpen: controlledIsOpen, onClose: controlledOnClose
   const open = isControlled ? controlledIsOpen : internalOpen;
 
   const handleOpen = () => setInternalOpen(true);
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     if (isControlled && controlledOnClose) {
       controlledOnClose();
     } else {
       setInternalOpen(false);
     }
-  };
+  }, [isControlled, controlledOnClose]);
 
   // Lock body scroll when drawer is open
   useEffect(() => {
@@ -69,7 +69,7 @@ export function MobileNav({ isOpen: controlledIsOpen, onClose: controlledOnClose
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open]);
+  }, [open, handleClose]);
 
   const navLinks = [
     {
@@ -110,10 +110,10 @@ export function MobileNav({ isOpen: controlledIsOpen, onClose: controlledOnClose
     },
     {
       href: '/directory',
-      label: 'All 1,000+ Guides Hub',
-      sub: 'Complete Silo & Topic Directory',
+      label: 'Guides Hub',
+      sub: 'Curated Silo & Topic Directory',
       icon: <Sparkles className="w-5 h-5 text-teal-300 shrink-0" />,
-      badge: '1,000 Guides',
+      badge: 'Curated',
     },
     {
       href: '/blog',
@@ -153,8 +153,7 @@ export function MobileNav({ isOpen: controlledIsOpen, onClose: controlledOnClose
             </div>
             <div className="flex flex-col">
               <span className="font-extrabold text-base tracking-tight text-white flex items-center gap-1">
-                {SITE.name.replace('8K', '')}
-                <span className="text-emerald-400">8K</span>
+                IPTVPro<span className="text-emerald-400">Star</span>
                 <Badge variant="cyan" className="text-[9px] py-0 px-1 font-bold">
                   USA
                 </Badge>

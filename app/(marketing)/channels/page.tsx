@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Layers, Tv, Zap, ShieldCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Zap, ArrowRight } from 'lucide-react';
 import { ChannelGrid } from '@/components/sections/ChannelGrid';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 import { Badge } from '@/components/ui/badge';
@@ -14,10 +14,11 @@ import { SITE } from '@/lib/data/site';
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Best IPTV USA Channels List (2026) | 40,000+ Live Channels — IPTVSubs8K',
-  description: 'Explore the complete Best IPTV USA channels list with 40,000+ live stations, regional sports, local US networks, and premium movies in 4K/8K. Start your trial today.',
+  title: `Best IPTV USA Channels List (2026) | 40,000+ 4K IPTV Streaming Channels — ${SITE.name}`,
+  description:
+    'Explore the complete Best IPTV USA channels list from our top rated IPTV service provider: 40,000+ live stations, US local networks, and 4K/8K sports.',
   path: '/channels',
-  keywords: ['Best IPTV USA', 'Best IPTV USA channels list', 'Best IPTV USA channel packages', 'USA IPTV channels'],
+  keywords: ['Best IPTV USA channels list', 'IPTV Streaming', '4K IPTV', 'USA IPTV channels', 'IPTV Providers'],
 });
 
 interface ChannelsPageProps {
@@ -31,7 +32,6 @@ export default async function ChannelsPage({ searchParams }: ChannelsPageProps) 
 
   const categories = getChannelCategories();
 
-  // Breadcrumbs JSON-LD (No Product JSON-LD on informational channels directory)
   const breadcrumbsJsonLd = breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Channels List', url: '/channels' },
@@ -39,7 +39,6 @@ export default async function ChannelsPage({ searchParams }: ChannelsPageProps) 
 
   return (
     <>
-      {/* BreadcrumbList Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsJsonLd) }}
@@ -52,12 +51,10 @@ export default async function ChannelsPage({ searchParams }: ChannelsPageProps) 
             Official 2026 Channel Directory
           </Badge>
           <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
-            Best IPTV USA Channels List — 40,000+ Sports, Movies &amp; Local Networks
+            Best IPTV USA Channels List — {SITE.stats.liveChannels} Live 4K IPTV Streaming Channels
           </h1>
           <p className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mt-4 leading-relaxed">
-            Browse our complete <strong>Best IPTV USA</strong> lineup of over {SITE.stats.liveChannels} live television feeds and regional stations.
-            From live NFL and NBA league passes to local ABC, CBS, NBC, and FOX broadcast stations in all 50 states,
-            every feed on <strong>Best IPTV USA</strong> is transmitted in crystal-clear 4K, 8K, and 1080p 60FPS.
+            Browse our full lineup of USA IPTV channels, including local ABC, CBS, NBC, and FOX affiliates in all 50 states, regional sports networks, and international broadcasts in 4K and 1080p 60 FPS.
           </p>
         </div>
 
@@ -65,10 +62,10 @@ export default async function ChannelsPage({ searchParams }: ChannelsPageProps) 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
           <div className="text-center mb-6">
             <h2 className="text-xl font-bold text-white">
-              Best IPTV USA Channels List: Channel Packages &amp; Category Breakdown
+              Channel Packages &amp; Category Breakdown
             </h2>
             <p className="text-xs text-slate-400 mt-1">
-              Explore <strong>Best IPTV USA</strong> curated packages with zero freezing and ultra-fast zapping.
+              Curated bouquets organized for fast navigation and instant zapping.
             </p>
           </div>
 
@@ -90,85 +87,84 @@ export default async function ChannelsPage({ searchParams }: ChannelsPageProps) 
           </div>
         </section>
 
-        {/* Interactive Channel Filter Grid (URL Synced via Server Params) */}
+        {/* Interactive Channel Filter Grid */}
         <ChannelGrid
           categories={categories}
           initialCategory={initialCategory}
           initialQuery={initialQuery}
         />
 
-        {/* Dedicated Editorial SEO Section: Channel Guide */}
+        {/* Editorial Channel Overview */}
         <section className="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 border-t border-slate-800/80 mt-16">
           <div className="text-center space-y-3">
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Why Best IPTV USA Stream Quality Leads Cable &amp; Satellite TV
+              Broadcast-Grade Picture Quality Across Every Category
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
-              Traditional broadcast television limits resolution to compressed 720p or 1080i while charging costly monthly equipment rentals. <strong>Best IPTV USA</strong> elevates home entertainment with uncompressed 1080p 60FPS, 4K Ultra HD, and select 8K feeds. When you connect to <strong>Best IPTV USA</strong>, our distributed content delivery network automatically selects the lowest-latency edge server nearest your home, ensuring instant buffer-free playback.
+              Traditional cable restricts channels to compressed 720p or 1080i streams. {SITE.name} delivers native 1080p 60 FPS, 4K Ultra HD, and select 8K streams routed automatically through the closest North American edge server to your home.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 space-y-3">
               <h3 className="text-base font-bold text-emerald-400">
-                Best IPTV USA Live US Sports Lineup
+                Live US Sports Lineup
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Experience every touchdown, buzzer-beater, and goal with <strong>Best IPTV USA</strong>. Our platform includes NFL Sunday Ticket, NBA League Pass, MLB Extra Innings, NHL Center Ice, and all major UFC pay-per-view cards without blackout restrictions.
+                Follow NFL Sunday Ticket, NBA League Pass, MLB Extra Innings, NHL Center Ice, and major UFC pay-per-view cards without regional blackouts.
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 space-y-3">
               <h3 className="text-base font-bold text-cyan-400">
-                Best IPTV USA Local Broadcast Networks
+                Local Broadcast Stations
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Stay updated with hometown news and weather. <strong>Best IPTV USA</strong> features local ABC, CBS, NBC, FOX, PBS, and CW affiliates across every major US metro area and television market in all 50 states.
+                Stay connected to hometown news and weather with local ABC, CBS, NBC, FOX, PBS, and CW affiliates across every major US metro area.
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/40 border border-slate-800 space-y-3">
               <h3 className="text-base font-bold text-teal-400">
-                Best IPTV USA 4K Cinema &amp; VOD Library
+                4K Cinema &amp; VOD Library
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Beyond live television, <strong>Best IPTV USA</strong> includes over 200,000 on-demand movies and complete television series updated daily with English subtitles, high-bitrate surround sound, and multi-resolution selectors.
+                Browse {SITE.stats.vodMovies} on-demand movies and complete TV series box sets updated daily with multi-language subtitles and surround audio.
               </p>
             </div>
           </div>
 
           <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/30 border border-slate-800 space-y-4 text-slate-300 text-sm leading-relaxed">
             <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Best IPTV USA Electronic Program Guide (EPG) &amp; Device Compatibility
+              Integrated 7-Day Electronic Program Guide (EPG)
             </h2>
             <p>
-              Navigating 40,000+ channels is effortless with our integrated 7-day Electronic Program Guide (EPG). <strong>Best IPTV USA</strong> provides accurate XMLTV TV guides synced automatically inside TiviMate, IPTV Smarters Pro, IBO Player, and XCIPTV. Whether you stream on an Amazon Firestick 4K Max, Nvidia Shield, Apple TV 4K, or directly through your Samsung or LG Smart TV, <strong>Best IPTV USA</strong> synchronizes your channel groups instantly.
+              Navigating {SITE.stats.liveChannels} channels is effortless with daily XMLTV EPG synchronization inside TiviMate, IPTV Smarters Pro, IBO Player, and XCIPTV across Firestick, Nvidia Shield, Apple TV, and Smart TVs.
             </p>
             <p>
-              Ready to verify our channel quality? Activate your <strong>Best IPTV USA</strong> 24-hour test line today or select an annual <strong>Best IPTV USA</strong> subscription to lock in our guaranteed lowest rates backed by our 7-day money-back guarantee.
+              Want to check your favorite local stations or sports feeds firsthand? Start an instant 24-hour free trial or reach our support team at {SITE.email}.
             </p>
           </div>
         </section>
 
-        {/* Quick Navigation / Internal Links Banner */}
+        {/* Quick Navigation Banner */}
         <section className="py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="p-8 rounded-2xl border border-slate-800 bg-slate-900/50 space-y-4">
             <h3 className="text-2xl font-bold text-white">
-              Stream the Best IPTV USA Channels List on Any Device
+              Watch on Firestick, Smart TV, or Mobile
             </h3>
             <p className="text-sm text-slate-300 max-w-lg mx-auto">
-              Test our uncompressed <strong>Best IPTV USA</strong> stream quality on your Amazon Firestick, Smart TV, or Android box with an instant trial,
-              or browse our flexible <strong>Best IPTV USA</strong> pricing tiers.
+              Verify stream clarity on your own television with a risk-free 24-hour trial, or compare our multi-screen subscription tiers.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
               <Button asChild variant="gradient" size="lg">
                 <Link href="/free-trial">
                   <Zap className="w-4 h-4 mr-1.5 fill-current" />
-                  Claim Best IPTV USA {SITE.stats.trialDuration} Free Trial
+                  Claim {SITE.stats.trialDuration} Free Trial
                 </Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <Link href="/pricing">View Best IPTV USA Plans</Link>
+                <Link href="/pricing">View Plans &amp; Pricing</Link>
               </Button>
               <Button asChild variant="ghost" size="lg" className="text-slate-300 hover:text-emerald-400">
                 <Link href="/setup/firestick" className="flex items-center gap-1.5">
@@ -180,12 +176,11 @@ export default async function ChannelsPage({ searchParams }: ChannelsPageProps) 
           </div>
         </section>
 
-        {/* Final Conversion Block */}
         <FinalCTA
-          headline={`Stream Over ${SITE.stats.liveChannels} US Channels with Best IPTV USA`}
-          subheadline="Cut the cord without missing Sunday football, regional evening news, or championship boxing. Instant activation delivered in under 3 minutes with Best IPTV USA."
-          primaryCta={{ label: `Test Best IPTV USA Free First`, href: '/free-trial' }}
-          secondaryCta={{ label: 'View Best IPTV USA Plans', href: '/pricing' }}
+          headline={`Stream ${SITE.stats.liveChannels} Live Channels With ${SITE.name}`}
+          subheadline="Cut the cable bill without missing Sunday football, local evening news, or live PPV events. Instant activation in under 3 minutes."
+          primaryCta={{ label: 'Start 24-Hour Free Trial', href: '/free-trial' }}
+          secondaryCta={{ label: 'View Plans & Pricing', href: '/pricing' }}
         />
       </main>
     </>

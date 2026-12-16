@@ -171,7 +171,7 @@ export function PricingTable({ plans, compact = false }: PricingTableProps) {
               Transparent Pricing
             </Badge>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-              Best IPTV USA Subscription Plans & Pricing
+              {SITE.name} Subscription Plans &amp; Pricing
             </h2>
             <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
               All plans include full access to {SITE.stats.liveChannels} live channels, uncompressed 4K sports, and 200,000+ VODs.

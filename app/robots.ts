@@ -7,36 +7,20 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: 'Googlebot',
         allow: '/',
-        disallow: [
-          '/api/',
-          '/admin/',
-          '/checkout/',
-          '/private/',
-        ],
+        disallow: ['/api/', '/admin/', '/checkout/', '/private/'],
       },
       {
         userAgent: 'Googlebot-Image',
         allow: '/',
-        disallow: [
-          '/api/',
-          '/admin/',
-          '/checkout/',
-          '/private/',
-        ],
+        disallow: ['/api/', '/admin/', '/checkout/', '/private/'],
       },
       {
         userAgent: '*',
         allow: '/',
-        disallow: [
-          '/api/',
-          '/admin/',
-          '/checkout/',
-          '/private/',
-        ],
+        disallow: ['/api/', '/admin/', '/checkout/', '/private/'],
       },
     ],
     sitemap: `${SITE.url}/sitemap.xml`,
-    host: SITE.url,
   };
 }
 

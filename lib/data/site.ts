@@ -1,6 +1,6 @@
 export const SITE = {
-  name: 'IPTVSubs8K',
-  legalName: 'IPTVSubs8K Streaming Media LLC',
+  name: 'IPTVProStar',
+  legalName: 'IPTVProStar Streaming Media LLC',
   domain: 'iptvprostar.com',
   url: 'https://iptvprostar.com',
   email: 'support@streamb4.com',
@@ -17,9 +17,15 @@ export const SITE = {
     'The premier IPTV service provider engineered specifically for US viewers. Stream 40,000+ live HD, 4K & 8K channels with 99.9% anti-freeze stability.',
   primaryKeyword: 'Best IPTV USA',
   secondaryKeywords: [
+    'IPTV Service',
+    'Best IPTV Service',
+    'IPTV Providers',
     'IPTV Subscription USA',
+    'Premium IPTV Subscription',
+    'IPTV Streaming Service',
     'IPTV USA Free Trial',
-    '8K IPTV USA'
+    'Best IPTV Player',
+    '8K IPTV USA',
   ] as const,
   stats: {
     liveChannels: '40,000+',

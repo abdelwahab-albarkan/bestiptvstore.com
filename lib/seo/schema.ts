@@ -14,8 +14,6 @@ export function organizationSchema() {
     logo: `${SITE.url}/images/iptv/iptv-icon.webp`,
     sameAs: [
       SITE.whatsappUrl,
-      'https://twitter.com/iptvsubs8k',
-      'https://t.me/iptvsubs8k_support',
     ],
     contactPoint: {
       '@type': 'ContactPoint',
@@ -23,13 +21,6 @@ export function organizationSchema() {
       email: SITE.email,
       contactType: 'customer support',
       availableLanguage: ['English'],
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: SITE.stats.customerRating,
-      reviewCount: SITE.stats.reviewCount,
-      bestRating: 5,
-      worstRating: 1,
     },
   };
 }

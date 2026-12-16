@@ -7,7 +7,7 @@ import { SITE } from '@/lib/data/site';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'IPTV Privacy Policy (2026) | Data Protection — IPTVSubs8K',
+  title: `IPTV Privacy Policy (2026) | Data Protection — ${SITE.name}`,
   description:
     'IPTV privacy policy explaining our strict no-logging commitment, data encryption, and subscriber confidentiality. Test risk-free with free trial.',
   path: '/privacy',

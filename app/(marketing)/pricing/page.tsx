@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Check, ShieldCheck, Zap, ArrowRight, HelpCircle, Lock } from 'lucide-react';
+import { Check, ShieldCheck, Lock } from 'lucide-react';
 import { PricingTable } from '@/components/sections/PricingTable';
 import { FAQ } from '@/components/sections/FAQ';
 import { FinalCTA } from '@/components/sections/FinalCTA';
@@ -16,25 +16,32 @@ import { SITE } from '@/lib/data/site';
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildMetadata({
-  title: `Best IPTV USA Subscription Plans (2026) | 4K & 8K Pricing — ${SITE.name}`,
-  description: 'Best IPTV USA subscription plans with 40,000+ live channels, 200,000 VODs, and native 4K sports. Instant 3-minute activation backed by our 7-day guarantee.',
+  title: `Premium IPTV Subscription USA (2026) | Best IPTV Service Plans & Pricing — ${SITE.name}`,
+  description:
+    'Subscribe to our Best IPTV Service USA plans with 40,000+ live channels, 200,000+ VODs, and 60 FPS sports. Instant 3-minute activation and a 7-day money-back guarantee.',
   path: '/pricing',
-  keywords: ['Best IPTV USA', 'Best IPTV USA subscription', 'Best IPTV USA pricing', 'buy Best IPTV USA'],
+  keywords: [
+    'Premium IPTV Subscription',
+    'IPTV Subscription USA',
+    'IPTV Subscribe',
+    'Best IPTV Service',
+    'Best IPTV USA',
+    'IPTV Pricing',
+  ],
 });
 
 export default function PricingPage() {
   const plans = getPricingPlans();
   const allFaqs = getFaqs();
-  // Filter 3 billing-focused FAQs
-  const billingFaqs = allFaqs.filter((f) => f.category === 'billing' || f.id.includes('trial') || f.id.includes('guarantee')).slice(0, 3);
+  const billingFaqs = allFaqs
+    .filter((f) => f.category === 'billing' || f.id.includes('trial') || f.id.includes('guarantee'))
+    .slice(0, 3);
 
-  // 1. Product JSON-LD for all 4 subscription plans
   const productsGraphJsonLd = {
     '@context': 'https://schema.org',
     '@graph': plans.map((plan) => productSchema(plan)),
   };
 
-  // 2. BreadcrumbList JSON-LD
   const breadcrumbsJsonLd = breadcrumbSchema([
     { name: 'Home', url: '/' },
     { name: 'Pricing & Plans', url: '/pricing' },
@@ -42,7 +49,6 @@ export default function PricingPage() {
 
   return (
     <>
-      {/* Structured SEO Data */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productsGraphJsonLd) }}
@@ -56,14 +62,14 @@ export default function PricingPage() {
         {/* Header Hero */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-8">
           <Badge variant="default" className="text-xs uppercase font-bold tracking-wider mb-3">
-            Simple & Transparent
+            Simple &amp; Transparent
           </Badge>
           <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight">
-            Best IPTV USA Subscription Plans &amp; Official 2026 Pricing
+            Premium IPTV Subscription USA — Best IPTV Service Plans &amp; Pricing (2026)
           </h1>
           <p className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mt-4">
-            Select your preferred <strong>Best IPTV USA</strong> subscription tier. Every plan includes full access to {SITE.stats.liveChannels}{' '}
-            live channels, all sports packages, and pristine 4K &amp; 8K Ultra HD streaming. Looking for specific networks?{' '}
+            Choose an <strong>IPTV Subscription USA</strong> tier tailored to your household screens. Every plan unlocks{' '}
+            {SITE.stats.liveChannels} live channels, all sports passes, and 4K/8K Ultra HD playback. Looking for specific networks?{' '}
             <Link href="/channels" className="text-emerald-400 font-semibold underline hover:text-emerald-300">
               Browse our complete channels directory
             </Link>
@@ -71,17 +77,17 @@ export default function PricingPage() {
           </p>
         </div>
 
-        {/* 4 Pricing Cards */}
+        {/* Pricing Cards */}
         <PricingTable plans={plans} compact={true} />
 
         {/* Detailed Plan Comparison Table */}
         <section className="py-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10 space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              Best IPTV USA Plan Comparison: Features, Multi-Screen &amp; Specifications
+              Plan Feature Comparison &amp; Multi-Screen Specs
             </h2>
             <p className="text-sm text-slate-400">
-              Every <strong>Best IPTV USA</strong> package delivers our complete entertainment suite with instant 3-minute delivery.
+              Every {SITE.name} plan includes full channel access, EPG guide sync, and automated 3-minute delivery.
             </p>
           </div>
 
@@ -112,7 +118,6 @@ export default function PricingPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-800/80 text-xs sm:text-sm">
-                {/* 9 Shared Core Features */}
                 {plans[0].features.map((featureName, fIdx) => (
                   <tr key={fIdx} className="hover:bg-slate-800/30 transition-colors">
                     <td className="p-4 sm:p-5 font-medium text-slate-200">
@@ -131,7 +136,6 @@ export default function PricingPage() {
                   </tr>
                 ))}
 
-                {/* Plan Specific Variables */}
                 <tr className="hover:bg-slate-800/30 transition-colors">
                   <td className="p-4 sm:p-5 font-medium text-slate-200">
                     Access Duration
@@ -150,15 +154,13 @@ export default function PricingPage() {
 
                 <tr className="hover:bg-slate-800/30 transition-colors">
                   <td className="p-4 sm:p-5 font-medium text-slate-200">
-                    Savings vs Monthly Term
+                    Savings vs 3-Month Term
                   </td>
                   {plans.map((p) => (
                     <td
                       key={p.id}
                       className={`p-4 sm:p-5 text-center font-bold ${
-                        p.savingsPercent > 0
-                          ? 'text-emerald-400'
-                          : 'text-slate-500'
+                        p.savingsPercent > 0 ? 'text-emerald-400' : 'text-slate-500'
                       } ${p.isBestValue ? 'bg-emerald-500/5' : ''}`}
                     >
                       {p.savingsPercent > 0 ? `Save ${p.savingsPercent}%` : 'Standard Rate'}
@@ -194,20 +196,17 @@ export default function PricingPage() {
               <span>Safe &amp; Encrypted 256-Bit Checkout</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-bold text-white">
-              Accepted Payment Methods for Best IPTV USA Subscriptions
+              Supported Payment Methods
             </h2>
-            <h3 className="text-lg font-semibold text-emerald-400">
-              Subscribe to Best IPTV USA with Instant M3U &amp; Xtream Codes Activation
-            </h3>
             <p className="text-slate-400 text-sm max-w-xl mx-auto">
-              Our <strong>Best IPTV USA</strong> checkout supports all major secure payment providers with immediate automated line delivery.
+              All orders trigger automated Xtream Codes &amp; M3U playlist delivery to your inbox within 3 minutes.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-6 pt-2">
               <div className="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-950 border border-slate-800">
                 <Image
                   src="/images/visa-logo.webp"
-                  alt="Best IPTV USA — Visa and card checkout"
+                  alt="Visa card checkout"
                   width={50}
                   height={28}
                   className="object-contain max-h-7"
@@ -217,7 +216,7 @@ export default function PricingPage() {
               <div className="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-950 border border-slate-800">
                 <Image
                   src="/images/mastercard-logo.webp"
-                  alt="Best IPTV USA — Mastercard"
+                  alt="Mastercard checkout"
                   width={40}
                   height={28}
                   className="object-contain max-h-7"
@@ -227,7 +226,7 @@ export default function PricingPage() {
               <div className="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-950 border border-slate-800">
                 <Image
                   src="/images/paypal-logo.webp"
-                  alt="Best IPTV USA — PayPal"
+                  alt="PayPal checkout"
                   width={45}
                   height={28}
                   className="object-contain max-h-7"
@@ -237,7 +236,7 @@ export default function PricingPage() {
               <div className="flex items-center gap-3 px-5 py-3 rounded-xl bg-slate-950 border border-slate-800">
                 <Image
                   src="/images/crypto-logo.webp"
-                  alt="Best IPTV USA — Cryptocurrency"
+                  alt="Cryptocurrency checkout"
                   width={40}
                   height={28}
                   className="object-contain max-h-7"
@@ -248,58 +247,55 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* Dedicated In-Depth SEO Analysis: Pricing & Value */}
+        {/* Value Analysis */}
         <section className="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="text-center space-y-3">
             <h2 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Why Best IPTV USA Offers Unmatched Value for American Cord-Cutters
+              Built for American Cord-Cutters Seeking Real Value
             </h2>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl mx-auto">
-              American households spend an average of $135 to $190 every month on traditional cable television and fragmented streaming apps. <strong>Best IPTV USA</strong> consolidates all your live entertainment into one affordable, high-performance subscription. With <strong>Best IPTV USA</strong>, you receive over 40,000 live channels, complete NFL and NBA passes, pay-per-view events, and 200,000 movies and series in crystal-clear 4K UHD.
+              Traditional US cable bundles plus streaming add-ons easily top $135 to $190 per month. {SITE.name} brings live channels, regional sports, pay-per-view cards, and 200,000+ movies and series together starting at $6.67/month on our annual pass.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
             <div className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 space-y-3">
               <h3 className="text-base font-bold text-emerald-400">
-                Best IPTV USA Multi-Screen Flexibility
+                Multi-Screen Flexibility
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Every <strong>Best IPTV USA</strong> subscription option allows you to select 1, 2, 3, or 4 simultaneous connections. Whether streaming on the living room Firestick, bedroom Apple TV, or mobile device, <strong>Best IPTV USA</strong> powers your whole household smoothly.
+                Pick 1, 2, 3, or 4 simultaneous connections so living room TVs, bedrooms, and mobile screens stream independently without interruptions.
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 space-y-3">
               <h3 className="text-base font-bold text-cyan-400">
-                Best IPTV USA Zero Buffering Technology
+                Anti-Freeze™ 9.2 Stability
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                Powered by proprietary Anti-Freeze 9.2 algorithms and dedicated Tier-1 North American CDN nodes, <strong>Best IPTV USA</strong> eliminates stutter, packet loss, and ISP throttling even during high-traffic Sunday football broadcasts.
+                Dedicated North American Tier-1 CDN nodes and automated failover protect Sunday sports and prime-time broadcasts against ISP throttling.
               </p>
             </div>
 
             <div className="p-6 rounded-2xl bg-slate-900/50 border border-slate-800 space-y-3">
               <h3 className="text-base font-bold text-teal-400">
-                Best IPTV USA 100% Risk-Free Guarantee
+                7-Day Money-Back Guarantee
               </h3>
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                We stand behind our broadcast quality. Every <strong>Best IPTV USA</strong> purchase includes our comprehensive 7-day money-back guarantee. If <strong>Best IPTV USA</strong> does not exceed your expectations, our 24/7 support desk processes your refund immediately.
+                Every subscription includes a full 7-day refund window plus round-the-clock support at {SITE.email} and WhatsApp ({SITE.whatsapp}).
               </p>
             </div>
           </div>
 
           <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/30 border border-slate-800 space-y-4 text-slate-300 text-sm leading-relaxed">
             <h3 className="text-lg font-bold text-white">
-              Best IPTV USA Technical Reliability &amp; Instant Provisioning
+              Reliable Uptime &amp; Instant Credential Delivery
             </h3>
             <p>
-              When evaluating streaming services in North America, stability and customer care make all the difference. While cheap, unauthorized resellers frequently disappear, <strong>Best IPTV USA</strong> operates an established, resilient streaming infrastructure with 99.9% verified server uptime. Our <strong>Best IPTV USA</strong> packages feature instant automated activation: within 3 minutes of checkout, your <strong>Best IPTV USA</strong> Xtream Codes API credentials and <strong>Best IPTV USA</strong> M3U playlist URLs are delivered directly to your email and screen.
+              Unlike short-lived resellers that disappear when traffic spikes, {SITE.name} operates redundant US edge clusters targeting {SITE.stats.serverUptime} uptime. Within 3 minutes of checkout, your Xtream Codes API login and M3U playlist URL are delivered automatically.
             </p>
             <p>
-              Every active <strong>Best IPTV USA</strong> subscriber receives automatic daily Electronic Program Guide (EPG) updates, ultra-fast channel zapping under 0.5 seconds, and direct access to live US customer support. If you require multi-room viewing, <strong>Best IPTV USA</strong> accounts can be configured for up to 4 simultaneous devices with dedicated individual streams.
-            </p>
-            <p>
-              Join over 35,000 satisfied American viewers who have made the switch to <strong>Best IPTV USA</strong>. Whether you choose our 3-month starter tier or maximize your savings with our 12-month multi-connection package, <strong>Best IPTV USA</strong> delivers the premier cord-cutting experience in 2026. Start your journey with <strong>Best IPTV USA</strong> today and enjoy television without borders or contracts.
+              Every active account receives daily XMLTV Electronic Program Guide (EPG) updates, sub-second channel zapping, and direct 24/7 assistance from our engineering desk.
             </p>
           </div>
         </section>
@@ -313,10 +309,11 @@ export default function PricingPage() {
                 <span>100% Risk-Free Guarantee</span>
               </div>
               <h3 className="text-xl font-bold text-white">
-                Best IPTV USA {SITE.stats.guaranteePeriod} Money-Back Promise
+                {SITE.stats.guaranteePeriod} Money-Back Promise
               </h3>
               <p className="text-sm text-slate-300 max-w-lg leading-relaxed">
-                If you encounter any persistent streaming issues with your <strong>Best IPTV USA</strong> line that our 24/7 technical desk cannot fix to your satisfaction, simply email us within 7 days for an immediate full refund.
+                If you run into any playback issue our 24/7 team cannot resolve, email{' '}
+                <span className="text-emerald-400 font-mono">{SITE.email}</span> within 7 days for a prompt full refund.
               </p>
             </div>
             <div className="shrink-0 flex flex-col sm:flex-row gap-3">
@@ -324,7 +321,7 @@ export default function PricingPage() {
                 <Link href="/refund-policy">Read Refund Policy</Link>
               </Button>
               <Button asChild variant="gradient" size="sm">
-                <Link href="/free-trial">Test Best IPTV USA Free</Link>
+                <Link href="/free-trial">Try 24-Hour Free Trial</Link>
               </Button>
             </div>
           </div>
@@ -334,10 +331,10 @@ export default function PricingPage() {
         <div className="py-8">
           <div className="text-center max-w-3xl mx-auto mb-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              Best IPTV USA Frequently Asked Billing &amp; Activation Questions
+              Billing &amp; Activation Questions
             </h2>
             <p className="text-sm text-slate-400 mt-2">
-              Common questions about subscribing to <strong>Best IPTV USA</strong> answered by our billing team:
+              Answers on trial passes, renewals, and our 7-day refund policy:
             </p>
           </div>
           <FAQ faqs={billingFaqs} showCategories={false} />
@@ -345,10 +342,10 @@ export default function PricingPage() {
 
         {/* Final Conversion Section */}
         <FinalCTA
-          headline="Ready to Cut Cable with Best IPTV USA in 8K?"
-          subheadline={`Pick any Best IPTV USA subscription plan with confidence. Every purchase is protected by our ${SITE.stats.guaranteePeriod} money-back guarantee, or test Best IPTV USA first with a free ${SITE.stats.trialDuration} trial pass.`}
-          primaryCta={{ label: `Test Best IPTV USA Free First`, href: '/free-trial' }}
-          secondaryCta={{ label: `Browse Best IPTV USA Channels`, href: '/channels' }}
+          headline={`Ready to Cut Cable With ${SITE.name}?`}
+          subheadline={`Every subscription is backed by our ${SITE.stats.guaranteePeriod} money-back guarantee, or start with a free ${SITE.stats.trialDuration} test pass first.`}
+          primaryCta={{ label: 'Claim 24-Hour Free Trial', href: '/free-trial' }}
+          secondaryCta={{ label: 'Browse Channels List', href: '/channels' }}
         />
       </main>
     </>

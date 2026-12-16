@@ -15,10 +15,11 @@ import { SITE } from '@/lib/data/site';
 export const revalidate = 86400;
 
 export const metadata: Metadata = buildMetadata({
-  title: 'IPTV Guides USA (2026) | Streaming Tips — IPTVSubs8K',
+  title: `Best IPTV Service Guides & Player Reviews (2026) | IPTV Streaming Blog — ${SITE.name}`,
   description:
-    'IPTV guides USA covering cord-cutting tutorials, Firestick optimizations, and 4K streaming setup. Claim your 24-hour free trial pass today.',
+    'In-depth IPTV streaming guides covering TiviMate vs. IPTV Smarters, US ISP throttling fixes, Firestick setup, and live TV cost comparisons.',
   path: '/blog',
+  keywords: ['Best IPTV Service', 'IPTV Streaming Service', 'Best IPTV Player', 'IPTV Guides USA'],
 });
 
 interface BlogIndexPageProps {
@@ -62,7 +63,7 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
 
             {/* Exactly One H1 */}
             <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
-              IPTV Guides USA: IPTV Guides & Streaming Tips — IPTVSubs8K Blog
+              Best IPTV Service Guides, Player Reviews &amp; Streaming Tips
             </h1>
 
             <p className="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
@@ -107,12 +108,8 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
           
             <p className="text-xs text-slate-400 mt-1">Written by streaming network engineers and cord-cutting analysts.</p>
           <div className="mt-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-left text-xs text-slate-300 max-w-xl mx-auto space-y-2">
-            <span className="font-bold text-emerald-400">Independent Testing & Fact-Checking Commitment</span>
-            <p>Our editorial team independently benchmarks streaming buffer performance across certified US home broadband networks. We test all media players against real-time 4K live sports feeds to ensure verified, reliable advice.</p>
-          </div>
-          <div className="mt-4 p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-left text-xs text-slate-300 max-w-xl mx-auto space-y-1">
-            <span className="font-bold text-emerald-400">Editorial Standards & Testing Methodology:</span>
-            <p>Every tutorial and device comparison published on our platform undergoes rigorous hands-on hardware benchmarking across certified Amazon Firestick, Google TV, Apple TV 4K, and Smart TV operating systems.</p>
+            <span className="font-bold text-emerald-400">Hands-On Testing &amp; Editorial Standards</span>
+            <p>Every tutorial and device comparison published by {SITE.name} undergoes hands-on benchmarking across Amazon Firestick, Google TV, Apple TV 4K, and Smart TVs to ensure accurate setup instructions.</p>
           </div>
           </div>
 

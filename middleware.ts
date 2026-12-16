@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { SEO_SLUG_REDIRECTS } from '@/lib/seo/curation';
 
 const BAD_BOTS = ['semrushbot', 'ahrefsbot', 'mj12bot', 'dotbot'];
 
@@ -70,7 +71,13 @@ export function middleware(request: NextRequest) {
       cleanPath = lowerPath;
     }
 
-    // Check if any normalization rule was triggered
+    // Apply Phase 2A canonical consolidation 301 redirects (single hop with host/proto normalization)
+    const consolidatedTarget = SEO_SLUG_REDIRECTS[cleanPath];
+    if (consolidatedTarget) {
+      cleanPath = consolidatedTarget;
+    }
+
+    // Check if any normalization or consolidation rule was triggered
     const needsHostRedirect = isWww;
     const needsProtoRedirect = shouldEnforceHttps;
     const needsPathRedirect = cleanPath !== pathname;

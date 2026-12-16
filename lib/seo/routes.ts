@@ -1,6 +1,6 @@
 import { getAllPosts } from '@/lib/blog';
-import { getAllSeoPages } from '@/lib/seo/pages';
-import { getAllGuides } from '@/lib/seo/guides';
+import { getAllSeoPages, SeoPage } from '@/lib/seo/pages';
+import { CURATED_SEO_SLUG_SET, SEO_SLUG_REDIRECTS } from '@/lib/seo/curation';
 
 export type RouteEntry = {
   path: string;
@@ -9,8 +9,8 @@ export type RouteEntry = {
   lastModified?: Date;
 };
 
-/** Cap for core + blog + /<slug> SEO pages. /guide pages (getGuideRoutes) come on top. */
-export const MAX_TOTAL_PUBLIC_PAGES = 1000;
+/** Strict public page cap across core routes, blog posts, and programmatic SEO pages. */
+export const MAX_TOTAL_PUBLIC_PAGES = 500;
 
 export const ROUTES: RouteEntry[] = [
   { path: '/', priority: 1.0, changeFrequency: 'weekly' },
@@ -32,6 +32,33 @@ export const ROUTES: RouteEntry[] = [
 ];
 
 /**
+ * Returns the curated, non-cannibalizing subset of programmatic SEO pages
+ * within the strict 500-page public cap. Excludes any slug that 301-redirects
+ * or falls outside the verified US IPTV topical allowlist.
+ */
+export async function getActiveSeoPages(): Promise<SeoPage[]> {
+  const [posts, pages] = await Promise.all([getAllPosts(), Promise.resolve(getAllSeoPages())]);
+  const reservedCount = ROUTES.length + posts.length;
+  const maxSeoPages = Math.max(0, MAX_TOTAL_PUBLIC_PAGES - reservedCount);
+
+  const curated = pages.filter(
+    (p) => CURATED_SEO_SLUG_SET.has(p.slug) && !SEO_SLUG_REDIRECTS[`/${p.slug}`]
+  );
+
+  return curated.slice(0, maxSeoPages);
+}
+
+export async function getActiveSeoPageBySlug(slug: string): Promise<SeoPage | null> {
+  const activePages = await getActiveSeoPages();
+  return activePages.find((p) => p.slug === slug) || null;
+}
+
+export async function getActiveSeoPageSlugs(): Promise<string[]> {
+  const activePages = await getActiveSeoPages();
+  return activePages.map((p) => p.slug);
+}
+
+/**
  * Returns dynamic blog routes populated from the MDX blog loader.
  */
 export async function getBlogRoutes(): Promise<RouteEntry[]> {
@@ -50,15 +77,11 @@ export async function getBlogRoutes(): Promise<RouteEntry[]> {
 }
 
 /**
- * Returns dynamic programmatic SEO routes populated from the SEO page plan database.
- * Enforces the strict maximum website limit of 1,000 public pages (accounting for core & blog routes).
+ * Returns dynamic programmatic SEO routes capped to keep total site pages at 500.
  */
 export async function getSeoRoutes(): Promise<RouteEntry[]> {
   try {
-    const pages = getAllSeoPages();
-    // Core (16) + Blog (5) = 21 non-programmatic public pages
-    const maxSeoPages = Math.max(0, MAX_TOTAL_PUBLIC_PAGES - (ROUTES.length + 5));
-    const activePages = pages.slice(0, maxSeoPages);
+    const activePages = await getActiveSeoPages();
 
     return activePages.map((page) => {
       let priority = 0.7;
@@ -71,7 +94,7 @@ export async function getSeoRoutes(): Promise<RouteEntry[]> {
         path: `/${page.slug}`,
         priority,
         changeFrequency: 'weekly',
-        lastModified: new Date('2026-11-06'),
+        lastModified: new Date('2026-12-14'),
       };
     });
   } catch (err) {
@@ -82,14 +105,9 @@ export async function getSeoRoutes(): Promise<RouteEntry[]> {
 }
 
 /**
- * Guide routes (/guide/[slug]) from data/pages_4000.json. Keywords that already have a
- * /<slug> page are left out by the loader, so no keyword gets two URLs.
+ * Guide routes (/guide/[slug]) are intentionally excluded from the 500-page public cap
+ * to prevent scaled-content index bloat.
  */
 export async function getGuideRoutes(): Promise<RouteEntry[]> {
-  return getAllGuides().map((guide) => ({
-    path: `/guide/${guide.slug}`,
-    priority: 0.5,
-    changeFrequency: 'monthly',
-    lastModified: new Date(guide.lastModified),
-  }));
+  return [];
 }

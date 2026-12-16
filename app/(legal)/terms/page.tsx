@@ -7,7 +7,7 @@ import { SITE } from '@/lib/data/site';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'IPTV Terms of Service (2026) | User Agreement — IPTVSubs8K',
+  title: `IPTV Terms of Service (2026) | User Agreement — ${SITE.name}`,
   description:
     'IPTV terms of service covering device connections, acceptable use policies, and subscription guidelines. Review our terms or claim a free trial.',
   path: '/terms',
@@ -112,7 +112,8 @@ export default function TermsPage() {
           auto-renew with hidden recurring charges. To renew or adjust your connection limits, visit our{' '}
           <Link href="/pricing" className="text-emerald-400 hover:underline">subscription plans</Link> or test via our{' '}
           <Link href="/free-trial" className="text-emerald-400 hover:underline">24-hour free trial</Link>. For technical support,
-          our automated helpdesk is accessible 24 hours a day, 7 days a week.
+          contact our 24/7 desk at <span className="text-emerald-400 font-mono">{SITE.email}</span> or WhatsApp{' '}
+          <span className="text-emerald-400 font-mono">{SITE.whatsapp}</span>.
         </p>
       </section>
     </main>

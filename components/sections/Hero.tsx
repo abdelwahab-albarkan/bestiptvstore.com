@@ -21,13 +21,13 @@ export interface HeroProps {
 }
 
 export function Hero({
-  headline = 'The Best IPTV USA Service & 8K Subscription',
+  headline = 'Best IPTV USA & Top Rated 4K IPTV Service Provider',
   subheadline,
   primaryCta = { label: `Claim ${SITE.stats.trialDuration} Free Trial`, href: '/free-trial' },
   secondaryCta = { label: 'View Plans & Pricing', href: '/pricing' },
   trustBadges = ['No Credit Card Required', 'Instant 3-Min Activation', `${SITE.stats.guaranteePeriod} Money-Back Guarantee`],
 }: HeroProps) {
-  const defaultSubheadline = `Cut the overpriced cable cord. Stream over ${SITE.stats.liveChannels} live US channels, local broadcast networks, and every major live sports league in native 4K & 8K 60FPS with zero buffering powered by Anti-Freeze™ 9.2 technology.`;
+  const defaultSubheadline = `Upgrade to a top rated IPTV streaming service engineered for US viewers. Stream ${SITE.stats.liveChannels} live channels, local US networks, and 60 FPS sports in native 4K & 8K with zero buffering powered by Anti-Freeze™ 9.2.`;
 
   return (
     <section className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
@@ -50,11 +50,10 @@ export function Hero({
 
             {/* Exactly One Single H1 */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.1]">
-              The{' '}
               <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
                 Best IPTV USA
               </span>{' '}
-              Service & 8K Subscription
+              &amp; Top Rated 4K IPTV Service Provider
             </h1>
 
             {/* Value Proposition Subheadline */}
@@ -92,7 +91,7 @@ export function Hero({
               <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-950">
                 <Image
                   src="/images/hero-tv-mockup.webp"
-                  alt="Best IPTV USA — American living room streaming live sports in 4K on IPTVSubs8K"
+                  alt={`Best IPTV USA — Living room streaming live sports in 4K on ${SITE.name}`}
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 50vw"

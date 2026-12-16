@@ -52,8 +52,7 @@ export function Header() {
             </div>
             <div className="flex flex-col">
               <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center gap-1 sm:gap-1.5 leading-none">
-                {SITE.name.replace('8K', '')}
-                <span className="text-emerald-400">8K</span>
+                IPTVPro<span className="text-emerald-400">Star</span>
                 <Badge
                   variant="cyan"
                   className="text-[9px] sm:text-[10px] py-0 px-1 sm:px-1.5 uppercase font-bold tracking-wider"
@@ -62,7 +61,7 @@ export function Header() {
                 </Badge>
               </span>
               <span className="text-[10px] sm:text-[11px] text-slate-400 font-medium tracking-wide leading-tight mt-0.5">
-                Premium 8K Streaming
+                4K &amp; 8K Live Streaming
               </span>
             </div>
           </Link>

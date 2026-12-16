@@ -189,7 +189,7 @@ describe('Data Layer Loaders & Schema Validation', () => {
   describe('getBrandConfig()', () => {
     it('should parse and validate brand configuration from brand.md', () => {
       const brand = getBrandConfig();
-      expect(brand.name).toBe('IPTVSubs8K');
+      expect(brand.name).toBe('IPTVProStar');
       expect(brand.domain).toBe('iptvprostar.com');
       expect(brand.url).toBe('https://iptvprostar.com');
       expect(brand.supportEmail).toBe('support@streamb4.com');

@@ -15,8 +15,7 @@ export function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <Link href="/" className="flex items-center gap-2">
               <span className="font-black text-2xl text-white">
-                {SITE.name.replace('8K', '')}
-                <span className="text-emerald-400">8K</span>
+                IPTVPro<span className="text-emerald-400">Star</span>
               </span>
             </Link>
             <p className="text-emerald-400 text-xs font-semibold tracking-wide uppercase">
@@ -75,7 +74,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/directory" className="hover:text-emerald-400 transition-colors">
-                  All 1,000+ Guides Directory
+                  Guides Directory
                 </Link>
               </li>
             </ul>

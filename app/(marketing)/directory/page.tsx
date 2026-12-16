@@ -11,24 +11,24 @@ import {
   Users,
   Sparkles,
   ArrowRight,
-  Search,
   BookOpen,
 } from 'lucide-react';
 
-import { getAllSeoPages, SeoPage } from '@/lib/seo/pages';
+import { SeoPage } from '@/lib/seo/pages';
+import { getActiveSeoPages } from '@/lib/seo/routes';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { breadcrumbSchema } from '@/lib/seo/schema';
 import { SITE } from '@/lib/data/site';
 import { Badge } from '@/components/ui/badge';
-import { Card } from '@/components/ui/card';
 
 export const revalidate = 86400;
 
 export const metadata: Metadata = buildMetadata({
-  title: 'Best IPTV USA Directory & Complete Guides (2026) | All 1,000+ Topics — IPTVSubs8K',
-  description: 'Explore the complete directory of 1,000+ Best IPTV USA guides. Detailed tutorials for Firestick, Android, Smart TV, TiviMate, IPTV Smarters, sports, and pricing.',
+  title: `Best IPTV Service & Player Guides Hub (2026) | IPTV Box Directory — ${SITE.name}`,
+  description:
+    'Browse our curated Best IPTV Service directory covering top rated IPTV players (TiviMate, IPTV Smarters), IPTV boxes, Firestick tutorials, and US cord-cutting guides.',
   path: '/directory',
-  keywords: ['Best IPTV USA', 'Best IPTV USA directory', 'Best IPTV USA guides', 'IPTV USA tutorials'],
+  keywords: ['Best IPTV Service', 'Best IPTV Player', 'IPTV Box', 'IPTV Providers', 'Best IPTV USA'],
 });
 
 function slugify(text: string) {
@@ -40,10 +40,10 @@ function slugify(text: string) {
     .replace(/^-+|-+$/g, '');
 }
 
-export default function DirectoryPage() {
-  const allPages = getAllSeoPages();
+export default async function DirectoryPage() {
+  const allPages = await getActiveSeoPages();
 
-  // Group pages by Silo
+  // Group active pages by Silo
   const silos: Record<string, SeoPage[]> = {};
   allPages.forEach((p) => {
     if (!silos[p.silo]) silos[p.silo] = [];
@@ -75,30 +75,32 @@ export default function DirectoryPage() {
 
       <main className="min-h-screen bg-slate-950 py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          
+
           {/* Header */}
           <div className="text-center space-y-4 max-w-3xl mx-auto">
             <Badge variant="cyan" className="uppercase font-bold tracking-wider text-xs">
-              Complete Knowledge Base
+              Curated Knowledge Base
             </Badge>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-              Best IPTV USA Directory &amp; Complete Resource Hub (1,000+ Guides)
+              Best IPTV Service, Player &amp; IPTV Box Guides Directory ({allPages.length} Guides)
             </h1>
             <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
-              Browse our comprehensive <strong>Best IPTV USA</strong> library of {allPages.length}+ streaming guides, device setup tutorials, player reviews, and cord-cutting comparisons.
+              Explore {SITE.name}&apos;s curated library of streaming guides, device setup tutorials, media player configurations, and cord-cutting comparisons.
             </p>
           </div>
 
-          {/* Dedicated Directory Editorial Benchmark */}
+          {/* Dedicated Directory Overview */}
           <section className="p-6 sm:p-8 rounded-2xl border border-slate-800 bg-slate-900/40 space-y-4 max-w-5xl mx-auto text-slate-300 text-sm leading-relaxed">
             <h2 className="text-xl sm:text-2xl font-bold text-white text-center sm:text-left">
-              Why the Best IPTV USA Knowledge Base Leads North American Streaming
+              Inside the {SITE.name} Knowledge Base
             </h2>
             <p>
-              Welcome to the official <strong>Best IPTV USA</strong> educational and technical directory. As North America's premier IPTV service provider, <strong>Best IPTV USA</strong> delivers over 40,000 live broadcast channels, 200,000 video-on-demand releases, and dedicated 4K sports coverage powered by our proprietary Anti-Freeze 9.2 technology.
+              Our editorial directory organizes {allPages.length} high-priority guides covering {SITE.stats.liveChannels} live channels, {SITE.stats.vodMovies} on-demand movies and series, and 4K/8K sports streaming powered by Anti-Freeze™ 9.2 routing.
             </p>
             <p>
-              Whether you are looking for verified setup tutorials on Amazon Firestick, Apple TV, Smart TVs, or specialized player configurations for TiviMate and IPTV Smarters, each guide in our <strong>Best IPTV USA</strong> index provides step-by-step instructions with verified DNS server endpoints, M3U configurations, and troubleshooting solutions.
+              Whether you are configuring Amazon Firestick, Apple TV, Samsung or LG Smart TVs, TiviMate, or IPTV Smarters, each guide walks through verified setup steps, network tuning, and troubleshooting tips. Need direct assistance? Reach our 24/7 desk at{' '}
+              <span className="text-emerald-400 font-mono">{SITE.email}</span> or WhatsApp{' '}
+              <span className="text-emerald-400 font-mono">{SITE.whatsapp}</span>.
             </p>
           </section>
 
@@ -128,10 +130,10 @@ export default function DirectoryPage() {
                   </div>
                   <div>
                     <h2 className="text-2xl font-bold text-white tracking-tight">
-                      Best IPTV USA: {siloName} Guides &amp; Resources
+                      {siloName}
                     </h2>
                     <p className="text-xs text-slate-400">
-                      {pages.length} in-depth tutorials and guides
+                      {pages.length} curated tutorials and guides
                     </p>
                   </div>
                 </div>
@@ -167,4 +169,3 @@ export default function DirectoryPage() {
     </>
   );
 }
-

@@ -21,7 +21,7 @@ describe('SEO Schema & JSON-LD Generators', () => {
     expect(schema.name).toBe(SITE.name);
     expect(schema.url).toBe(SITE.url);
     expect(schema.contactPoint.email).toBe(SITE.email);
-    expect(schema.aggregateRating.ratingValue).toBe(SITE.stats.customerRating);
+    expect(schema).not.toHaveProperty('aggregateRating');
   });
 
   it('websiteSchema returns @type "WebSite" with valid potentialAction SearchAction', () => {
@@ -54,7 +54,7 @@ describe('SEO Schema & JSON-LD Generators', () => {
       {
         id: 'faq-1',
         category: 'general',
-        question: 'What is IPTVSubs8K?',
+        question: 'What is IPTVProStar?',
         answer: 'A premium 8K and 4K streaming service for US viewers.',
       },
       {
@@ -70,7 +70,7 @@ describe('SEO Schema & JSON-LD Generators', () => {
     expect(schema['@type']).toBe('FAQPage');
     expect(Array.isArray(schema.mainEntity)).toBe(true);
     expect(schema.mainEntity.length).toBe(2);
-    expect(schema.mainEntity[0].name).toBe('What is IPTVSubs8K?');
+    expect(schema.mainEntity[0].name).toBe('What is IPTVProStar?');
     expect(schema.mainEntity[1].acceptedAnswer.text).toBe(
       'Yes, it works natively on all Amazon Fire TV models.'
     );

@@ -30,14 +30,11 @@ export function FeatureGrid({ features }: FeatureGridProps) {
             Engineered For Performance
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Best IPTV USA Infrastructure & Anti-Freeze Features
+            {SITE.name} Infrastructure &amp; Anti-Freeze Features
           </h2>
-          <h3 className="text-base font-semibold text-emerald-400">
-            Best IPTV USA Anti-Freeze™ Server Infrastructure
-          </h3>
           <p className="text-slate-400 text-base leading-relaxed">
-            As the verified Best IPTV USA platform, our servers are built from the ground up to replace outdated cable packages with pristine 8K streaming,
-            massive channel catalogs, and zero buffering during peak events.
+            Built from the ground up to replace overpriced cable bundles with native 4K &amp; 8K streaming,
+            massive channel catalogs, and zero buffering during live events.
           </p>
         </div>
 

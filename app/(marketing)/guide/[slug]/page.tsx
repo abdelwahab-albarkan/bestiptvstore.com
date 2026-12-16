@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowRight, BookOpen, ChevronRight, Clock } from 'lucide-react';
 
-import { cleanGuideTitle, getAllGuideSlugs, getGuideBySlug, resolveGuideLink } from '@/lib/seo/guides';
+import { cleanGuideTitle, getGuideBySlug, resolveGuideLink } from '@/lib/seo/guides';
 import { buildMetadata, getCanonicalUrl } from '@/lib/seo/metadata';
 import { breadcrumbSchema, faqSchema } from '@/lib/seo/schema';
 import { SITE } from '@/lib/data/site';
@@ -22,7 +22,7 @@ interface PageProps {
 }
 
 export function generateStaticParams() {
-  return getAllGuideSlugs().map((slug) => ({ slug }));
+  return [];
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: guide.metaDescription,
     path: `/guide/${guide.slug}`,
     image: guide.image,
+    noIndex: true,
     keywords: [guide.primaryKeyword, ...guide.secondaryKeywords.slice(0, 5)],
   });
 }

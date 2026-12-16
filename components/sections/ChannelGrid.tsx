@@ -21,8 +21,11 @@ export function ChannelGrid({
   initialCategory,
   initialQuery,
 }: ChannelGridProps) {
-  // If no categories passed, establish empty fallback safe state
-  const categoryList = categories.length > 0 ? categories : [];
+  // Memoize category list so downstream useMemo dependencies remain stable
+  const categoryList = useMemo(
+    () => (categories.length > 0 ? categories : []),
+    [categories]
+  );
 
   const [activeCategoryId, setActiveCategoryId] = useState<string>(
     initialCategory || categoryList[0]?.id || 'all'

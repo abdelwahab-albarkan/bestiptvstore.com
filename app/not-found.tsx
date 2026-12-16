@@ -48,7 +48,7 @@ export default function NotFound() {
           >
             <DollarSign className="w-5 h-5 text-emerald-400 mb-2 group-hover:scale-110 transition-transform" />
             <div className="text-sm font-bold text-white">Pricing Plans</div>
-            <div className="text-[11px] text-slate-400">From $13/mo</div>
+            <div className="text-[11px] text-slate-400">From $6.67/mo</div>
           </Link>
 
           <Link

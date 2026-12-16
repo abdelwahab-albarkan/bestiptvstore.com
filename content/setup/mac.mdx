@@ -1,43 +1,65 @@
 ---
 device: "Apple Mac (macOS)"
 deviceSlug: "mac"
-title: "IPTV for Mac: 2026 macOS Setup & Player Guide"
-description: "IPTV for Mac setup tutorial for macOS Apple Silicon and Intel. Stream live TV using IINA or VLC with Metal graphics. Start free trial now."
+title: "IPTV for Mac (macOS): 2026 Apple Silicon, IINA & UHF Guide"
+description: "Set up IPTV on MacBook, iMac, and Mac mini (M1–M4 & Intel) using UHF Player, IINA, or VLC. Native macOS Metal 4K 60FPS decoding, Picture-in-Picture, and audio sync tips."
 estimatedTime: "2 Minutes"
 difficulty: "Easy"
-recommendedApp: "IINA Media Player / VLC for Mac"
+recommendedApp: "UHF Player / IINA / VLC for Mac"
 image: "/images/iptv/devices/hero-windows-mac.webp"
 focusKeyword: "IPTV for Mac"
 steps:
-  - name: "Download IINA or VLC Media Player for macOS"
-    text: "Download IINA (the modern macOS media player built on mpv) from iina.io, or download VLC for Mac directly from videolan.org."
-  - name: "Open Network URL Stream"
-    text: "Launch IINA or VLC, click File > Open URL... in the menu bar (or press Cmd+U), and paste your IPTVSubs8K M3U playlist link."
-  - name: "Organize Sidebar Channel List"
-    text: "Click the playlist icon in the bottom-right corner to open the channel navigation sidebar. Channels are automatically categorized into USA Sports, Local Affiliates, and Cinema."
-  - name: "Leverage Metal Graphics & Picture-in-Picture"
-    text: "Enjoy fluid 60FPS sports playback with native macOS Metal acceleration and click the Picture-in-Picture icon to keep watching while browsing or working."
+  - name: "Install UHF Player (App Store) or IINA for macOS"
+    text: "On Apple Silicon Macs (M1, M2, M3, M4), install 'UHF - Love your IPTV' or 'IPTVX' from the Mac App Store for a full EPG interface with iCloud sync. For a lightweight open-source player, download IINA from iina.io or VLC from videolan.org."
+  - name: "Sign In With Xtream Codes API or Open Your M3U URL"
+    text: "In UHF or IPTVX, click Add Playlist > Xtream Codes API and enter your IPTVProStar Server URL, Username, and Password. In IINA or VLC, press Cmd+U (File > Open URL) and paste your M3U Plus link."
+  - name: "Browse Categorized US Channels & Sports"
+    text: "In IINA, click the playlist icon in the bottom-right corner to open the channel sidebar. In UHF or IPTVX, navigate dedicated Live TV, 7-day EPG, Movies, and Series tabs."
+  - name: "Use Picture-in-Picture & Metal Hardware Decoding"
+    text: "Apple Silicon Media Engine decodes 4K HEVC 60 FPS streams silently with minimal battery drain. Click the Picture-in-Picture icon in IINA or UHF to float live games over your workspace."
 troubleshooting:
-  - issue: "macOS Gatekeeper blocks opening downloaded player"
-    fix: "Open System Settings > Privacy & Security, scroll down to the Security section, and click 'Open Anyway' next to the blocked app."
-  - issue: "Audio delay on high-bitrate live sports streams"
-    fix: "In IINA or VLC, press 'Z' or 'X' to adjust audio synchronization forward or backward by 50ms until lips match the spoken words perfectly."
-  - issue: "Playlist does not refresh channel changes automatically"
-    fix: "In player settings, set network caching to 3000ms and re-fetch your M3U link to synchronize newly added channels."
+  - issue: "macOS Gatekeeper warns that an open-source player cannot be verified"
+    fix: "Download only from official domains (iina.io or videolan.org), then open System Settings > Privacy & Security, scroll to Security, and click 'Open Anyway'."
+  - issue: "Audio lags slightly behind video on high-bitrate 60 FPS sports"
+    fix: "In IINA or VLC, use keyboard shortcuts to shift audio delay in 50 ms increments (press Z/X in VLC or open the Audio panel in IINA) until commentary matches lip movement."
+  - issue: "Large M3U playlist loads slowly in IINA or VLC"
+    fix: "Raw M3U files list 40,000+ live channels plus VOD items. Switch to UHF Player or IPTVX using Xtream Codes API for instant category loading, fast search, and automatic EPG updates."
+  - issue: "Streams buffer over MacBook Wi-Fi during peak evening hours"
+    fix: "Hold Option and click the macOS Wi-Fi menu icon to verify you are connected to a 5 GHz or 6 GHz band (not 2.4 GHz), or connect via USB-C Ethernet / WireGuard VPN if your ISP throttles streaming."
 ---
 
-Apple Mac computers powered by M1, M2, M3, and M4 Apple Silicon are high-performance media powerhouses. Configuring **IPTV for Mac** computers unlocks crystal-clear 4K live television and Picture-in-Picture playback across Retina displays.
+Modern **Apple Mac** computers—from M1, M2, M3, and M4 MacBook Air/Pro laptops to iMacs and Mac minis—are powerhouse streaming machines. Apple Silicon's dedicated hardware **Media Engine** decodes native 4K and 8K HEVC 60 FPS broadcasts silently, keeping fans off and laptop battery life high while delivering razor-sharp clarity on Retina and Liquid Retina XDR displays.
 
-By using modern native players like IINA or VLC, setup takes just 2 minutes and delivers zero frame stuttering during live sports.
+## Best macOS IPTV Players Compared (2026)
 
-## IPTV for Mac: Metal Hardware Acceleration & Settings
+Your best player choice depends on whether you have an Apple Silicon Mac (M1–M4) or an older Intel Mac:
 
-Setting up IINA with native Metal graphics acceleration offloads video rendering to Apple Silicon GPU cores, ensuring silent operation and all-day battery life on MacBook models.
+1. **UHF Player (Best Overall on Apple Silicon M1–M4):** Available via the Mac App Store (Apple Silicon). Delivers a full dark-mode Live TV EPG grid, Xtream Codes API login, VOD artwork, Picture-in-Picture, and automatic **iCloud sync** with your iPhone, iPad, and [Apple TV 4K](/setup/ios).
+2. **IINA Media Player (Best Free Open-Source macOS Player):** Built natively on `mpv` and Apple's Metal framework (`iina.io`). Sleek macOS design, instant Picture-in-Picture, Touch Bar/trackpad gestures, and low CPU overhead on both Apple Silicon and Intel Macs.
+3. **IPTVX (Best Netflix-Style Library on Apple Silicon):** Ideal if you watch heavy Video-on-Demand movies and TV series alongside live channels.
+4. **VLC Media Player (Best Universal Fallback for Intel & Older macOS):** Works on virtually any macOS version with `Cmd+U` network streaming and granular `3000ms` network caching controls.
 
-### macOS Metal Video Synchronization
+## Why Xtream Codes API Is Faster Than M3U on macOS
 
-IINA media player synchronizes audio and video streams down to the millisecond, providing flawless motion tracking during high-speed sports broadcasting.
+While IINA and VLC accept direct M3U Plus URLs in seconds, loading 40,000+ live feeds and 200,000+ VOD titles as a single flat text playlist slows down startup and search. Whenever you use **UHF Player** or **IPTVX** on Mac, log in with **Xtream Codes API** instead:
 
-### Native macOS Picture-in-Picture Streaming
+- Instant categorized navigation across US Sports, Local Affiliates, News, and Cinema.
+- Automatic 7-day XMLTV Electronic Program Guide (EPG) synchronization.
+- Synced Favorites across your MacBook, iPhone, and living-room Apple TV.
 
-Click the Picture-in-Picture icon in IINA to float your live sports feed over other windows while browsing or working in other desktop applications.
+## Tuning IINA & macOS for Flawless 60 FPS Live Sports
+
+If you prefer **IINA**, apply these quick settings under `IINA > Settings`:
+
+- **Video/Audio → Hardware Decoder:** Set to `Auto` (engages Apple VideoToolbox / Metal hardware acceleration).
+- **Network → Cache:** Enable cache and set `Default cache size` to `153600 KB` with `Seconds to prefetch` at `3` seconds so temporary Wi-Fi jitter never freezes live sports.
+- **Display Refresh Rate (ProMotion MacBooks):** ProMotion automatically locks to 60 Hz for 60 FPS broadcasts and adapts cleanly to 24 FPS films.
+- **Check Wi-Fi Band:** Hold the `Option` key and click the Wi-Fi icon in your macOS menu bar. Confirm `Channel` shows **5 GHz** or **6 GHz** and `RSSI` is stronger than `-65 dBm`.
+
+## Streaming Safely Across Home & Travel Networks
+
+Because MacBooks travel between home Wi-Fi, hotels, and coffee shops, pairing your Mac with a reputable **WireGuard VPN** protects your stream on public networks and prevents peak-hour ISP throttling on Xfinity, Spectrum, or AT&T at home. See our [US ISP Throttling Fix Guide](/blog/fix-us-isp-throttling-iptv-xfinity-spectrum-att) for step-by-step testing.
+
+## Test IPTVProStar on Your Mac Risk-Free
+
+Start an instant, card-free [24-hour free trial](/free-trial) and receive your Xtream Codes API & M3U Plus credentials in under 3 minutes. Want to stream on your MacBook and living-room TV at the same time? Explore multi-screen passes on our [pricing page](/pricing) or browse our [channels lineup](/channels).

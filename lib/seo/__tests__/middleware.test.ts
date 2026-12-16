@@ -97,5 +97,23 @@ describe('Middleware SEO Redirect & Normalization Tests', () => {
     expect(resTool.status).toBe(200);
     expect(resTool.status).not.toBe(403);
   });
+
+  it('consolidates cannibalizing head-term and transactional slugs with a single 301 hop', () => {
+    const cases: [string, string][] = [
+      ['https://www.iptvprostar.com/Best-IPTV-USA/', 'https://iptvprostar.com/'],
+      ['https://iptvprostar.com/iptv-service', 'https://iptvprostar.com/'],
+      ['https://iptvprostar.com/buy-iptv', 'https://iptvprostar.com/pricing'],
+      ['https://iptvprostar.com/trial-iptv', 'https://iptvprostar.com/free-trial'],
+      ['https://iptvprostar.com/best-iptv-for-firestick', 'https://iptvprostar.com/setup/firestick'],
+    ];
+
+    for (const [incoming, expected] of cases) {
+      const url = new URL(incoming);
+      const req = new NextRequest(incoming, { headers: { host: url.host } });
+      const res = middleware(req);
+      expect(res.status).toBe(301);
+      expect(res.headers.get('location')).toBe(expected);
+    }
+  });
 });
 

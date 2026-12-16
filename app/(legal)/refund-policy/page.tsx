@@ -7,7 +7,7 @@ import { SITE } from '@/lib/data/site';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = buildMetadata({
-  title: 'IPTV Refund Policy (2026) | 7-Day Guarantee — IPTVSubs8K',
+  title: `IPTV Refund Policy (2026) | 7-Day Guarantee — ${SITE.name}`,
   description:
     'IPTV refund policy with 100% risk-free 7-day money-back guarantee on all subscription plans. Zero questions asked. Start your free trial today.',
   path: '/refund-policy',

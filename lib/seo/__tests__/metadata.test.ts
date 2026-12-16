@@ -3,7 +3,8 @@ import { normalizeCanonicalPath, getCanonicalUrl, buildMetadata } from '@/lib/se
 import sitemap from '@/app/sitemap';
 import robots from '@/app/robots';
 import { SITE } from '@/lib/data/site';
-import { getAllGuideSlugs } from '@/lib/seo/guides';
+import { MAX_TOTAL_PUBLIC_PAGES } from '@/lib/seo/routes';
+import { CURATED_SEO_SLUGS, SEO_SLUG_REDIRECTS } from '@/lib/seo/curation';
 
 describe('SEO Metadata & Canonical Utility Tests', () => {
   describe('normalizeCanonicalPath', () => {
@@ -86,11 +87,11 @@ describe('SEO Metadata & Canonical Utility Tests', () => {
   describe('robots.ts verification', () => {
     it('returns valid Robots configuration matching technical SEO guidelines and allows Googlebot', () => {
       const result = robots();
-      expect(result.sitemap).toBe('https://iptvprostar.com/sitemap.xml');
-      expect(result.host).toBe('https://iptvprostar.com');
-      
+      expect(result.sitemap).toBe(`${SITE.url}/sitemap.xml`);
+      expect(result.host).toBeUndefined();
+
       const rules = Array.isArray(result.rules) ? result.rules : [result.rules];
-      
+
       // 1. Googlebot rule
       const googlebotRule = rules.find((r) => r.userAgent === 'Googlebot');
       expect(googlebotRule).toBeDefined();
@@ -99,6 +100,7 @@ describe('SEO Metadata & Canonical Utility Tests', () => {
       expect(googlebotRule?.disallow).toContain('/admin/');
       expect(googlebotRule?.disallow).toContain('/checkout/');
       expect(googlebotRule?.disallow).not.toContain('/_next/');
+      expect(googlebotRule?.disallow).not.toContain('/guide/');
 
       // 2. Googlebot-Image rule
       const googlebotImageRule = rules.find((r) => r.userAgent === 'Googlebot-Image');
@@ -110,22 +112,33 @@ describe('SEO Metadata & Canonical Utility Tests', () => {
       expect(genericRule).toBeDefined();
       expect(genericRule?.allow).toBe('/');
       expect(genericRule?.disallow).not.toContain('/_next/');
+      expect(genericRule?.disallow).not.toContain('/guide/');
     });
   });
 
   describe('sitemap.ts verification', () => {
-    it('lists the 1,000 core/SEO pages plus every /guide page, with absolute canonical format', async () => {
+    it('enforces the curated non-cannibalizing footprint within the 500-page cap, excludes /guide & redirected URLs, and uses absolute canonical format', async () => {
       const entries = await sitemap();
       const urls = entries.map((e) => e.url);
       const guideUrls = urls.filter((u) => u.startsWith('https://iptvprostar.com/guide/'));
 
-      // 1,000 core + blog + /<slug> pages, then the guides on top
-      expect(urls.length - guideUrls.length).toBe(1000);
-      expect(guideUrls.length).toBe(getAllGuideSlugs().length);
-      expect(guideUrls.length).toBeGreaterThan(2000);
+      expect(urls.length).toBeLessThanOrEqual(MAX_TOTAL_PUBLIC_PAGES);
+      expect(urls.length).toBeGreaterThanOrEqual(70);
+      expect(urls.length).toBeLessThanOrEqual(120);
+      expect(guideUrls.length).toBe(0);
 
       // Verify no duplicate URLs exist
       expect(new Set(urls).size).toBe(urls.length);
+
+      // Verify no redirected cannibalizing slug appears in sitemap
+      for (const redirectedPath of Object.keys(SEO_SLUG_REDIRECTS)) {
+        expect(urls).not.toContain(`https://iptvprostar.com${redirectedPath}`);
+      }
+
+      // Verify off-topic scraped spam slugs are excluded
+      expect(urls).not.toContain('https://iptvprostar.com/32-inch-tv');
+      expect(urls).not.toContain('https://iptvprostar.com/televisores-televisores');
+      expect(urls).not.toContain('https://iptvprostar.com/tv-beste');
 
       // Verify every URL starts with https://iptvprostar.com
       for (const entry of entries) {
@@ -138,11 +151,15 @@ describe('SEO Metadata & Canonical Utility Tests', () => {
         }
       }
 
-      // Verify core routes are present
+      // Verify core routes, new flagship blog guides, and curated SEO slugs are present
       expect(urls).toContain('https://iptvprostar.com');
       expect(urls).toContain('https://iptvprostar.com/pricing');
       expect(urls).toContain('https://iptvprostar.com/channels');
       expect(urls).toContain('https://iptvprostar.com/directory');
+      expect(urls).toContain('https://iptvprostar.com/blog/tivimate-vs-iptv-smarters-pro-usa');
+      expect(urls).toContain('https://iptvprostar.com/blog/iptv-vs-youtube-tv-fubo-sling-hulu');
+      expect(urls).toContain('https://iptvprostar.com/blog/fix-us-isp-throttling-iptv-xfinity-spectrum-att');
+      expect(urls).toContain(`https://iptvprostar.com/${CURATED_SEO_SLUGS[0]}`);
     });
   });
 });
